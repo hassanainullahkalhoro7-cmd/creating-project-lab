@@ -121,3 +121,26 @@ $("split").addEventListener("click", () => {
 );
 
 loadSettings();
+$("genScript").addEventListener("click", async () => {
+  const prompt = $("promptOut").value.trim();
+  if (!prompt) { alert("Pehle Prompt banayein."); return; }
+  const btn = $("genScript");
+  const st = $("genStatus");
+  btn.disabled = true;
+  st.textContent = "Script ban rahi hai, intezar karein...";
+  try {
+    const r = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt })
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || "Masla aaya");
+    $("script").value = d.script;
+    saveSettings();
+    st.textContent = "Script aa gayi. Neeche 'Scenes mein todein' dabayein.";
+  } catch (e) {
+    st.textContent = "Error: " + e.message;
+  }
+  btn.disabled = false;
+});
