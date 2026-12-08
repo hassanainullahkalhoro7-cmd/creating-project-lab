@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>Creating Project Lab - Video Maker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>🎬 Creating Project Lab</h1>
+    <p>AI Animated Video Maker (Version 1: Frontend)</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Video ki settings</h2>
+
+      <label for="topic">Topic / Idea</label>
+      <input id="topic" type="text" placeholder="Misal: Mehnat ka phal">
+
+      <label for="mood">Kahani ka andaaz</label>
+      <select id="mood">
+        <option>Motivational</option>
+        <option>Emotional</option>
+        <option>Aam aadmi ki jidd-o-jehad</option>
+        <option>Kamyabi ki kahani</option>
+        <option>Sabaq amoz</option>
+      </select>
+
+      <label for="duration">Video ki lambai</label>
+      <select id="duration">
+        <option value="30">30 second</option>
+        <option value="60" selected>60 second</option>
+        <option value="180">3 minute</option>
+        <option value="300">5 minute</option>
+        <option value="480">8 minute</option>
+      </select>
+
+      <label>Video format</label>
+      <div class="formats">
+        <button type="button" class="fmt active" data-ratio="9:16">📱 Shorts 9:16</button>
+        <button type="button" class="fmt" data-ratio="16:9">🖥️ Long 16:9</button>
+      </div>
+      <div id="preview" class="preview r916"><span>9:16</span></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Roman Urdu story prompt</h2>
+      <p class="hint">Yeh prompt copy karke Claude ya Gemini mein paste karein, wahan se script le lein.</p>
+      <button id="makePrompt" class="primary">Prompt banayein</button>
+      <textarea id="promptOut" rows="8" readonly placeholder="Yahan prompt aayega..."></textarea>
+      <button id="copyPrompt" class="secondary">Prompt copy karein</button>
+    </section>
+
+    <section class="card">
+      <h2>3. Script paste karein</h2>
+      <p class="hint">Har scene ke beech mein ek khali line chhorein.</p>
+      <textarea id="script" rows="10" placeholder="Scene 1...&#10;&#10;Scene 2..."></textarea>
+      <button id="split" class="primary">Scenes mein todein</button>
+      <div id="stats" class="hint"></div>
+      <div id="scenes"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Video banane ke marahil</h2>
+      <ul id="pipeline" class="pipeline">
+        <li><span>Script</span><b class="ok">Manual (prompt se)</b></li>
+        <li><span>Scene images</span><b class="off">Backend + API key zaroori</b></li>
+        <li><span>AI voice-over</span><b class="off">Backend + TTS zaroori</b></li>
+        <li><span>Background music</span><b class="off">Abhi nahi jura</b></li>
+        <li><span>Subtitles</span><b class="off">Abhi nahi jura</b></li>
+        <li><span>MP4 download</span><b class="off">FFmpeg backend zaroori</b></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Creating Project Lab</footer>
+  <script src="app.js"></script>
+</body>
+</html>
